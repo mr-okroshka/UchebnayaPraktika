@@ -1,0 +1,83 @@
+﻿<Page x:Class="Bookstore.Pages.ProductSelectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Bookstore.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ProductSelectionPage">
+
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Name="dpFilter">
+            <TextBox DockPanel.Dock="Top" Name="tbFind" TextChanged="tbFind_TextChanged"/>
+            <Button Name="btAddNewProduct" DockPanel.Dock="Bottom" Content="Добавить товар" Click="btAddNewProduct_Click"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <ComboBox />
+                <ComboBox Grid.Column="0" Name="cbSort" SelectionChanged="cbSort_SelectionChanged" DisplayMemberPath="Name"/>
+                <ComboBox Grid.Column="1" Name="cbFilter" SelectionChanged="cbFilter_SelectionChanged" DisplayMemberPath="Name"/>
+            </Grid>
+        </DockPanel>
+        <ListBox HorizontalContentAlignment="Stretch" Name="lbProducts" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="lbProducts_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderThickness="0.5" BorderBrush="Black" Padding="5" Background="{Binding BackgroundBrush}">
+                        <DockPanel>
+                            <Image Source="{Binding Image}" Width="100" Height="100" DockPanel.Dock="Left" HorizontalAlignment="Left" Margin="10"/>
+
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding StringFormat={}{0}%,Path=Discount}" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Comic Sans MS" Width="100" TextAlignment="Center" FontSize="25"/>
+                            <Border Margin="5" Padding="5" BorderThickness="2" BorderBrush="Black" >
+                                <StackPanel>
+                                    <TextBlock FontFamily="Comic Sans MS" FontWeight="Bold">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} | {1}">
+                                                <Binding Path="Category" />
+                                                <Binding Path="Name" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding StringFormat=Описание товара:{0},Path=Description}" FontFamily="Comic Sans MS"/>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding StringFormat=Производитель:{0},Path=Manufactur}" FontFamily="Comic Sans MS"/>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding StringFormat=Поставщик:{0},Path=Supplier}" FontFamily="Comic Sans MS"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Comic Sans MS" Text="Цена: " VerticalAlignment="Center"/>
+                                        <TextBlock FontFamily="Comic Sans MS" Text="{Binding Price, StringFormat={}{0} руб.}" TextDecorations="Strikethrough" Foreground="Red" Margin="0,0,5,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock FontFamily="Comic Sans MS" Text="{Binding FinalPrice, StringFormat={}{0} руб.}" FontWeight="Bold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="Black"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                                                            <Setter Property="Foreground" Value="Black"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding StringFormat=Еденица измерения:{0},Path=Unit}" FontFamily="Comic Sans MS"/>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding StringFormat=Количество на складе:{0},Path=Count}" FontFamily="Comic Sans MS"/>
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Page>
